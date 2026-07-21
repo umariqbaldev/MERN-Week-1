@@ -59,3 +59,23 @@ console.log("P5 uniqueBy:", uniqueBy(students, s => s.city).map(s => s.name));
 // ['Ali','Sara'] — first Lahore wins
 console.log("P5 uniqueByLast:", uniqueByLast(students, s => s.city).map(s => s.name));
 // ['Ahmed','Sara'] — last Lahore wins
+
+// ---------- P6. sortByThenBy (core) ----------
+// PURE two-key sort: sorts a copy, never reorders the input.
+
+const cmp = (a, b) => (typeof a === 'string' ? a.localeCompare(b) : a - b);
+const toKeyFn = (k) => (typeof k === 'function' ? k : (x) => x[k]);
+
+export const sortByThenBy = (items, k1, k2) => {
+  const f1 = toKeyFn(k1);
+  const f2 = toKeyFn(k2);
+  return [...items].sort((a, b) => cmp(f1(a), f1(b)) || cmp(f2(a), f2(b)));
+};
+
+
+console.log("P6 asc:", sortByThenBy(students, s => s.marks, s => s.name).map(s => s.name));
+// ['Ahmed','Ali','Sara'] 
+console.log("P6 desc:", sortByThenBy(students, s => -s.marks, s => s.name).map(s => s.name));
+// ['Sara','Ahmed','Ali']
+console.log("P6 input untouched:", students[0].name); // Ali
+
