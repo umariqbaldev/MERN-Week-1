@@ -93,3 +93,11 @@ export const chunk = (arr, size) => {
 console.log("P7 chunk:", chunk([1, 2, 3, 4, 5], 2)); // [[1,2],[3,4],[5]]
 console.log("P7 chunk:", chunk([1, 2, 3], 5));       // [[1,2,3]]
 console.log("P7 chunk empty:", chunk([], 3));        // []
+
+// ---------- P8. pipe / compose (challenge) ----------
+export const pipe = (...fns) => (x) => fns.reduce((v, f) => f(v), x);
+
+export const compose = (...fns) => (x) => fns.reduceRight((v, f) => f(v), x);
+
+console.log("P8 pipe:", pipe(x => x + 1, x => x * 2)(3));     // 8 = (3+1)*2
+console.log("P8 compose:", compose(x => x + 1, x => x * 2)(3)); // 7 = (3*2)+1
