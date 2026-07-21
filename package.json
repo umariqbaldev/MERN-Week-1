@@ -1,0 +1,12 @@
+{
+  "name": "js-idioms",
+  "version": "1.0.0",
+  "description": "Assignment 1 — a small library of pure, idiomatic JavaScript array utilities (no imperative loops).",
+  "type": "module",
+  "main": "assignment1-solutions.mjs",
+  "scripts": {
+    "start": "node assignment1-solutions.mjs"
+  },
+  "keywords": ["reduce", "pure-functions", "immutability"],
+  "license": "MIT"
+}
