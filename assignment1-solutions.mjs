@@ -37,3 +37,25 @@ console.log("P4 groupBy:", groupBy(['a', 'bb', 'cc'], s => String(s.length)));
 // { '1': ['a'], '2': ['bb','cc'] }
 console.log("P4 groupCount:", groupCount(students, s => s.city));
 // { Lahore: 2, Karachi: 1 }
+
+// ---------- P5. uniqueBy (core) ----------
+
+export const uniqueBy = (items, keyFn) => {
+  const seen = new Set();
+  return items.filter((item) => {
+    const key = keyFn(item);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+};
+
+// DEEPER: keep the LAST occurrence — Map overwrites, last write wins.
+export const uniqueByLast = (items, keyFn) => [
+  ...items.reduce((map, item) => map.set(keyFn(item), item), new Map()).values(),
+];
+
+console.log("P5 uniqueBy:", uniqueBy(students, s => s.city).map(s => s.name));
+// ['Ali','Sara'] — first Lahore wins
+console.log("P5 uniqueByLast:", uniqueByLast(students, s => s.city).map(s => s.name));
+// ['Ahmed','Sara'] — last Lahore wins
