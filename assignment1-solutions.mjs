@@ -15,3 +15,25 @@ export const sumBy = (items, fn) =>
 console.log("P1 sum:", sum([1, 2, 3, 4]));            // 10
 console.log("P1 sum empty:", sum([]));                // 0 (the seed)
 console.log("P1 sumBy:", sumBy(students, s => s.marks)); // 250
+
+
+// ---------- P4. groupBy / groupCount (core) ----------
+export const groupBy = (items, keyFn) =>
+  items.reduce((acc, item) => {
+    const key = keyFn(item);
+    (acc[key] ??= []).push(item);
+    return acc;
+  }, {});
+
+// DEEPER: groupCount — counts in the same single-pass style, no second pass
+export const groupCount = (items, keyFn) =>
+  items.reduce((acc, item) => {
+    const key = keyFn(item);
+    acc[key] = (acc[key] ?? 0) + 1;
+    return acc;
+  }, {});
+
+console.log("P4 groupBy:", groupBy(['a', 'bb', 'cc'], s => String(s.length)));
+// { '1': ['a'], '2': ['bb','cc'] }
+console.log("P4 groupCount:", groupCount(students, s => s.city));
+// { Lahore: 2, Karachi: 1 }
