@@ -101,3 +101,19 @@ export const compose = (...fns) => (x) => fns.reduceRight((v, f) => f(v), x);
 
 console.log("P8 pipe:", pipe(x => x + 1, x => x * 2)(3));     // 8 = (3+1)*2
 console.log("P8 compose:", compose(x => x + 1, x => x * 2)(3)); // 7 = (3*2)+1
+
+// ---------- P9. purity test (challenge) ----------
+
+const before = JSON.stringify(students);   
+Object.freeze(students);                   // freeze the array itself...
+students.map(Object.freeze);               // ...and every object inside
+try {
+  sortByThenBy(students, s => s.marks, s => s.name);
+  uniqueBy(students, s => s.city);
+  chunk(students, 2);
+
+  console.assert(JSON.stringify(students) === before, "FAIL: input was changed!");
+  console.log("P9 purity check passed: no throw + input unchanged");
+} catch (e) {
+  console.error("P9 purity check FAILED — a function threw:", e.message);
+}
