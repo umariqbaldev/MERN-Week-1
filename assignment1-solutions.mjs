@@ -79,3 +79,17 @@ console.log("P6 desc:", sortByThenBy(students, s => -s.marks, s => s.name).map(s
 // ['Sara','Ahmed','Ali']
 console.log("P6 input untouched:", students[0].name); // Ali
 
+// ---------- P7. chunk (core) ----------
+
+export const chunk = (arr, size) => {
+  if (!Number.isInteger(size) || size <= 0) {
+    throw new RangeError(`chunk: size must be a positive integer, got ${size}`);
+  }
+  return Array.from({ length: Math.ceil(arr.length / size) }, (_, i) =>
+    arr.slice(i * size, i * size + size),
+  );
+};
+
+console.log("P7 chunk:", chunk([1, 2, 3, 4, 5], 2)); // [[1,2],[3,4],[5]]
+console.log("P7 chunk:", chunk([1, 2, 3], 5));       // [[1,2,3]]
+console.log("P7 chunk empty:", chunk([], 3));        // []
