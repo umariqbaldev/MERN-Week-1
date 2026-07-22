@@ -23,3 +23,28 @@ const [users, posts, todos] = await Promise.all([
 console.log("P1 users:", users.length);  // 10
 console.log("P1 posts:", posts.length);  // 100
 console.log("P1 todos:", todos.length);  // 200
+
+
+// ---------- P4. per-user report + two-key sort (core) ----------
+// Count posts per userId in ONE reduce pass.
+const postCountByUser = posts.reduce((acc, p) => {
+  acc[p.userId] = (acc[p.userId] ?? 0) + 1;
+  return acc;
+}, {});
+
+// Join users + counts into the report shape.
+const report = users.map((u) => ({
+  name: u.name,
+  email: u.email,
+  city: u.address.city,
+  postCount: postCountByUser[u.id] ?? 0,
+}));
+
+// postCount DESC, tie-break name ASC.
+// || falls through to the name compare when counts are equal.
+const sorted = [...report].sort(
+  (a, b) => (b.postCount - a.postCount) || a.name.localeCompare(b.name),
+);
+
+console.log("P4 sorted (postCount desc, name asc):", sorted.map((r) => r.name));
+
