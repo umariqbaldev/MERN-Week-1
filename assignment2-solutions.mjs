@@ -85,3 +85,20 @@ try {
   console.error("Please check the URL or your internet connection.");
   process.exit(1);
 }
+
+
+// ---------- P8. aligned table without a library (challenge) ----------
+const rows = sorted.map((r) => ({ name: r.name, city: r.city, posts: String(r.postCount) }));
+const header = { name: "NAME", city: "CITY", posts: "POSTS" };
+
+// Column width = widest cell (including the header) — a reduce via Math.max.
+const width = (key) => Math.max(header[key].length, ...rows.map((r) => r[key].length));
+const w = { name: width("name"), city: width("city"), posts: width("posts") };
+
+// Text columns left-aligned (padEnd), numeric column right-aligned (padStart).
+const line = (r) =>
+  `${r.name.padEnd(w.name)}  ${r.city.padEnd(w.city)}  ${r.posts.padStart(w.posts)}`;
+
+console.log("\nP8 report table:");
+console.log(line(header));
+console.log(rows.map(line).join("\n"));
