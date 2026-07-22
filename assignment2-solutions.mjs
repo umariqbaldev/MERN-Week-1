@@ -48,3 +48,11 @@ const sorted = [...report].sort(
 
 console.log("P4 sorted (postCount desc, name asc):", sorted.map((r) => r.name));
 
+// ---------- P5. summary stats in one reduce (core) ----------
+const stats = report.reduce(
+  (acc, r) => ({ users: acc.users + 1, posts: acc.posts + r.postCount }),
+  { users: 0, posts: 0 },
+);
+const avgPostsPerUser = (stats.posts / stats.users).toFixed(2);
+
+console.log("P5 stats:", { ...stats, avgPostsPerUser }); // avg '10.00' (100 ÷ 10)
