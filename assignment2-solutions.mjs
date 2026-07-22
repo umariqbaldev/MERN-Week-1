@@ -69,3 +69,19 @@ console.log("P6 every user: completed + open === total:",
   todoStats.every((s) => s.completed + s.open === s.total)); // true
 console.log("P6 every user has 20 todos:",
   todoStats.every((s) => s.total === 20)); // true
+
+
+  // ---------- P7. try/catch → friendly stderr + exit code 1 (challenge) ----------
+// A broken URL can be passed as an argument to trigger the failure path:
+//   node assignment2-solutions.mjs https://broken.invalid
+// then check the exit code:  echo $LASTEXITCODE   (PowerShell)  →  1
+const cliBase = process.argv[2] ?? BASE;
+try {
+  const check = await fetchJson(`${cliBase}/users`);
+  console.log("P7 fetch ok:", check.length, "users (exit code stays 0)");
+} catch (err) {
+  
+  console.error(`Error: could not reach the API (${err.message}).`);
+  console.error("Please check the URL or your internet connection.");
+  process.exit(1);
+}
