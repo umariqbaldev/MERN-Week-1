@@ -56,3 +56,16 @@ const stats = report.reduce(
 const avgPostsPerUser = (stats.posts / stats.users).toFixed(2);
 
 console.log("P5 stats:", { ...stats, avgPostsPerUser }); // avg '10.00' (100 ÷ 10)
+
+
+// ---------- P6. completedTodos + openTodos === totalTodos (core) ----------
+const todoStats = users.map((u) => {
+  const mine = todos.filter((t) => t.userId === u.id);
+  const completed = mine.filter((t) => t.completed).length;
+  return { name: u.name, completed, open: mine.length - completed, total: mine.length };
+});
+
+console.log("P6 every user: completed + open === total:",
+  todoStats.every((s) => s.completed + s.open === s.total)); // true
+console.log("P6 every user has 20 todos:",
+  todoStats.every((s) => s.total === 20)); // true
