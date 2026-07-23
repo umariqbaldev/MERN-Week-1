@@ -1,0 +1,14 @@
+{
+  "name": "mern-week-1",
+  "version": "1.0.0",
+  "description": "CMIT Week 1 assignments",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "start": "node --experimental-strip-types assignment3-solutions.ts"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "@types/node": "^24.0.0"
+  }
+}
