@@ -1,0 +1,9 @@
+#!/bin/sh
+# Pre-commit: block the commit unless lint (and typecheck, if present) pass.
+echo "pre-commit: running lint..."
+npm run --silent lint || { echo "COMMIT BLOCKED: fix lint errors first."; exit 1; }
+if [ -f tsconfig.json ]; then
+  echo "pre-commit: running typecheck..."
+  npm run --silent typecheck || { echo "COMMIT BLOCKED: fix type errors first."; exit 1; }
+fi
+echo "pre-commit: all checks passed."
