@@ -54,3 +54,23 @@ const [users, posts, todos] = await Promise.all([
 console.log("P1 users:", users.length, "- first city:", users[0].address.city);
 console.log("P1 posts:", posts.length, "todos:", todos.length);
 
+// ---------- P4. The generic groupBy<T> (core) ----------
+// Same reducer as Assignment 1's JS version — now with a type parameter T:
+// ONE implementation that works for every element type.
+export function groupBy<T>(
+  items: T[],
+  keyFn: (item: T) => string,
+): Record<string, T[]> {
+  return items.reduce<Record<string, T[]>>((acc, item) => {
+    const key = keyFn(item);
+    (acc[key] ??= []).push(item);
+    return acc;
+  }, {});
+}
+
+const postsByUser = groupBy(posts, (p) => String(p.userId)); // T = ApiPost
+const numsByParity = groupBy([1, 2, 3, 4], (n) => (n % 2 ? "odd" : "even")); // T = number
+
+console.log("P4 groupBy users with posts:", Object.keys(postsByUser).length); // 10
+console.log("P4 groupBy on number[] too:", numsByParity); // { odd:[1,3], even:[2,4] }
+
