@@ -126,3 +126,18 @@ console.log("P6 isStatus('blocked'):", isStatus("blocked")); // false
 console.log("P6 narrowed status:", status);
 // const bad: Status = "blocked";  // ← uncomment: compile error, as required
 
+// ---------- P7. strict: true, no `any` leaks (challenge) ----------
+// Most `any`s hide at boundaries (JSON.parse, argv). The strict-mode
+// replacement is `unknown` + narrowing: prove the type BEFORE using it.
+export const asNumber = (x: unknown): number => {
+  if (typeof x === "number") return x;
+  throw new TypeError(`Expected a number, got ${typeof x}`);
+};
+
+const parsed: unknown = JSON.parse("42"); // unknown, NOT any
+const n: number = asNumber(parsed);       // narrowed — no cast needed
+
+console.log("P7 asNumber(JSON.parse('42')):", n); // 42
+// Acceptance: `tsc --noEmit` is clean under strict, and a text search of
+// the source for the forbidden keyword finds nothing.
+
