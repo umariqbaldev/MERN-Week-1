@@ -141,3 +141,21 @@ console.log("P7 asNumber(JSON.parse('42')):", n); // 42
 // Acceptance: `tsc --noEmit` is clean under strict, and a text search of
 // the source for the forbidden keyword finds nothing.
 
+// ---------- P8. DTO types with Pick / Omit (challenge) ----------
+// Derived shapes stay in lockstep with the source: change ApiUser and
+// every DTO follows — no copy-paste drift.
+export type UserSummary = Pick<ApiUser, "id" | "name" | "email">;
+export type UserReport = Omit<UserSummary, "id"> & { postCount: number };
+
+// Structural typing: a full ApiUser is assignable to UserSummary
+// (extra fields are fine); referencing a field outside the Pick is a
+// compile error — e.g. summary.address does not exist.
+const summary: UserSummary = users[0];
+const dto: UserReport = {
+  name: summary.name,
+  email: summary.email,
+  postCount: report[0].postCount,
+};
+
+console.log("P8 UserSummary from full ApiUser:", summary.name);
+console.log("P8 UserReport DTO:", dto);
