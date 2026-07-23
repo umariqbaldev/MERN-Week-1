@@ -108,3 +108,21 @@ const filtered = report.filter((r) => r.postCount >= minPosts);
 console.log(`P5 --min-posts=${minPosts} keeps ${filtered.length} of ${report.length} users`);
 // no flag → 10 of 10;  --min-posts=5 → 10 (each has 10);  --min-posts=11 → 0
 
+// ---------- P6. Literal union + type guard (core) ----------
+// The union is DERIVED from the `as const` array — add a status in one
+// place and the type updates everywhere.
+const STATUSES = ["todo", "in_progress", "done"] as const;
+export type Status = (typeof STATUSES)[number]; // 'todo' | 'in_progress' | 'done'
+
+export const isStatus = (x: string): x is Status =>
+  (STATUSES as readonly string[]).includes(x);
+
+// After the guard, TS narrows string → Status automatically:
+const raw: string = todos[0].completed ? "done" : "todo";
+const status: Status = isStatus(raw) ? raw : "todo";
+
+console.log("P6 isStatus('done'):", isStatus("done"));       // true
+console.log("P6 isStatus('blocked'):", isStatus("blocked")); // false
+console.log("P6 narrowed status:", status);
+// const bad: Status = "blocked";  // ← uncomment: compile error, as required
+
