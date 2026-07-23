@@ -74,3 +74,37 @@ const numsByParity = groupBy([1, 2, 3, 4], (n) => (n % 2 ? "odd" : "even")); // 
 console.log("P4 groupBy users with posts:", Object.keys(postsByUser).length); // 10
 console.log("P4 groupBy on number[] too:", numsByParity); // { odd:[1,3], even:[2,4] }
 
+// ---------- P5. --min-posts flag with validation (core) ----------
+// Reject non-numeric input with a clear error and exit 1; default 0
+// includes everyone (the boundary the acceptance check probes).
+const parseIntArg = (argv: string[], flag: string, fallback: number): number => {
+  const raw = argv.find((a) => a.startsWith(`--${flag}=`));
+  if (raw === undefined) return fallback;
+  const value = Number(raw.split("=")[1]);
+  if (!Number.isInteger(value)) {
+    console.error(`Error: --${flag} expects a whole number, got "${raw.split("=")[1]}"`);
+    process.exit(1);
+  }
+  return value;
+};
+
+interface ReportRow {
+  name: string;
+  email: string;
+  city: string;
+  postCount: number;
+}
+
+const report: ReportRow[] = users.map((u) => ({
+  name: u.name,
+  email: u.email,
+  city: u.address.city,
+  postCount: (postsByUser[String(u.id)] ?? []).length, // groupBy reused!
+}));
+
+const minPosts = parseIntArg(process.argv.slice(2), "min-posts", 0);
+const filtered = report.filter((r) => r.postCount >= minPosts);
+
+console.log(`P5 --min-posts=${minPosts} keeps ${filtered.length} of ${report.length} users`);
+// no flag → 10 of 10;  --min-posts=5 → 10 (each has 10);  --min-posts=11 → 0
+
